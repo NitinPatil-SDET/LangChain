@@ -1,0 +1,760 @@
+# LangChain Chatbot and Chat History
+
+## 1. What Is a Chatbot?
+
+A chatbot is an application that accepts a user’s message, sends it to an AI model, and returns the model’s response.
+
+A basic chatbot follows this flow:
+
+1. User enters a question.
+2. The application sends the question to the AI model.
+3. The AI model generates an answer.
+4. The application displays the answer.
+
+There are two common chatbot types:
+
+- Chatbot without chat history
+- Chatbot with chat history
+
+---
+
+## 2. Chatbot Without Chat History
+
+A chatbot without chat history sends only the current user message to the AI model. The model does not receive previous questions or answers, so every request is treated as a new conversation.
+
+### Example
+
+**User:** My name is Nitin.  
+**AI:** Nice to meet you, Nitin.
+
+Then:
+
+**User:** What is my name?  
+**AI:** I don't know your name.
+
+The second request contains only the latest question, so the model cannot see the earlier introduction.
+
+### Important Point
+
+An AI model is normally **stateless**. It does not automatically remember previous API calls. The application must store and resend the required conversation history.
+
+### Basic LangChain Example
+
+```python
+from langchain_ollama import ChatOllama
+
+model = ChatOllama(
+    model="qwen3:latest",
+    temperature=0.3
+)
+
+while True:
+    user_input = input("You: ")
+
+    if user_input.lower() in ["exit", "quit"]:
+        break
+
+    response = model.invoke(user_input)
+    print("AI:", response.content)
+```
+
+### Advantages
+
+- Simple to create
+- Uses fewer tokens
+- Faster responses
+- Lower processing cost
+- Suitable for independent questions
+- Less chance of old information confusing the model
+
+### Disadvantages
+
+- Cannot remember previous messages
+- Follow-up questions may not work correctly
+- Users must repeat important information
+- Not suitable for long, connected conversations
+
+### Suitable Use Cases
+
+- Translation
+- Grammar correction
+- Text classification
+- Sentiment analysis
+- One-time question answering
+- Independent coding questions
+- Document summarization when every request contains the document
+
+---
+
+## 3. Chatbot With Chat History
+
+A chatbot with chat history stores previous messages and sends them to the model along with the latest user message.
+
+This allows the model to understand references such as:
+
+- “What is my name?”
+- “Explain it again.”
+- “Give me another example.”
+- “Make the previous code simpler.”
+- “Why did you use that library?”
+
+### Example
+
+```python
+messages = [
+    SystemMessage(content="You are a helpful AI assistant."),
+    HumanMessage(content="My name is Nitin."),
+    AIMessage(content="Nice to meet you, Nitin."),
+    HumanMessage(content="What is my name?")
+]
+```
+
+Because the complete message list is sent to the model, it can answer: **Your name is Nitin.**
+
+### Important Point
+
+The model does not remember the conversation internally between API calls. The application creates the feeling of memory by:
+
+1. Storing old messages.
+2. Adding the new human message.
+3. Sending relevant messages to the model.
+4. Saving the new AI response.
+
+---
+
+## 4. How Chat History Works
+
+A conversation may look like this:
+
+```python
+[
+    SystemMessage(
+        content="You are a helpful assistant who explains AI concepts simply."
+    ),
+    HumanMessage(content="What is LangChain?"),
+    AIMessage(
+        content="LangChain is a framework for building applications using language models."
+    ),
+    HumanMessage(content="Give me one practical example.")
+]
+```
+
+The model understands that “one practical example” refers to LangChain because the previous messages are included.
+
+---
+
+## 5. LangChain Core Messages
+
+LangChain provides message classes in `langchain_core.messages`:
+
+```python
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+```
+
+### 5.1 SystemMessage
+
+A `SystemMessage` defines the chatbot’s role, behavior, rules, tone, or limitations.
+
+```python
+SystemMessage(
+    content="You are a Python teacher. Explain every concept in simple language."
+)
+```
+
+It can define:
+
+- Assistant role
+- Response language
+- Expected tone
+- Output format
+- Safety instructions
+- Business rules
+- Technical constraints
+
+Example with multiple instructions:
+
+```python
+SystemMessage(
+    content=(
+        "You are a helpful coding assistant. "
+        "Use Python for all examples. "
+        "Do not change the user's existing business logic. "
+        "Explain errors in simple language."
+    )
+)
+```
+
+A system message guides the model, but it does not guarantee perfect compliance. Clear and non-conflicting instructions produce better results.
+
+### 5.2 HumanMessage
+
+A `HumanMessage` represents input from the user.
+
+```python
+HumanMessage(content="Explain what an API is.")
+```
+
+Every new user question is normally added to the message list as a `HumanMessage`.
+
+### 5.3 AIMessage
+
+An `AIMessage` represents a previous response generated by the model.
+
+```python
+AIMessage(
+    content="An API allows two software applications to communicate with each other."
+)
+```
+
+LangChain chat models normally return an `AIMessage` automatically:
+
+```python
+response = model.invoke(messages)
+print(type(response))
+print(response.content)
+```
+
+---
+
+## 6. Complete Chatbot With Chat History
+
+```python
+from langchain_ollama import ChatOllama
+from langchain_core.messages import SystemMessage, HumanMessage
+
+model = ChatOllama(
+    model="qwen3:latest",
+    temperature=0.3
+)
+
+messages = [
+    SystemMessage(
+        content=(
+            "You are a helpful AI assistant. "
+            "Explain answers in simple language."
+        )
+    )
+]
+
+while True:
+    user_input = input("You: ").strip()
+
+    if user_input.lower() in ["exit", "quit"]:
+        print("Chat ended.")
+        break
+
+    if not user_input:
+        print("Please enter a message.")
+        continue
+
+    messages.append(HumanMessage(content=user_input))
+
+    response = model.invoke(messages)
+
+    messages.append(response)
+
+    print("AI:", response.content)
+```
+
+The important line is:
+
+```python
+messages.append(response)
+```
+
+It saves the `AIMessage`, so later requests include both sides of the conversation.
+
+---
+
+## 7. What Happens When Chat History Becomes Too Large?
+
+Every AI model has a limited **context window**, which is the maximum number of tokens it can process in one request.
+
+The request may include:
+
+- System instructions
+- Chat history
+- Current user message
+- Retrieved documents
+- Tool results
+- Space required for the model’s answer
+
+### Simplified Formula
+
+> Total input tokens + generated output tokens must fit within the model’s context limit.
+
+For a model with a 32,000-token context window:
+
+- System message: 1,000 tokens
+- Chat history: 25,000 tokens
+- Current question: 1,000 tokens
+- Retrieved documents: 3,000 tokens
+
+Total input is **30,000 tokens**, leaving around **2,000 tokens** for the answer.
+
+The exact calculation depends on the model, tokenizer, runtime settings, and output-token configuration.
+
+---
+
+## 8. Can Large Chat History Cause Hallucination?
+
+Large chat history can contribute to hallucination, but it is not the only cause.
+
+A hallucination occurs when the model generates information that sounds confident but is incorrect, unsupported, or invented.
+
+### Possible Problems
+
+#### 8.1 Context Limit Error
+
+If the input exceeds the context window, the request may fail with a context-length error. Some runtimes may instead truncate older messages.
+
+#### 8.2 Important Information Gets Lost
+
+Even when messages fit in the context window, the model may pay less attention to information buried in a long conversation. This is sometimes called the **lost-in-the-middle** problem.
+
+#### 8.3 Conflicting Instructions
+
+An older message may request JSON output, while a newer message asks for normal text. Keeping both instructions can confuse the model.
+
+#### 8.4 Irrelevant Information
+
+Old, unrelated topics can distract the model and cause it to combine details incorrectly.
+
+#### 8.5 Incorrect Information Is Reused
+
+If an earlier `AIMessage` contains an incorrect fact, the model may treat that old response as context and repeat it.
+
+#### 8.6 Less Space for the Answer
+
+A large input leaves fewer tokens for output. The answer may become short, incomplete, or cut off.
+
+### Important Correction
+
+The model does not hallucinate simply because the Python list contains many messages. Risk increases when history is irrelevant, conflicting, incorrect, or close to the context limit.
+
+---
+
+## 9. How LangChain Handles Large Chat History
+
+LangChain provides building blocks for managing history, but it does not automatically solve every context-window problem. The developer must select a strategy.
+
+Common strategies:
+
+1. Keep only recent messages.
+2. Trim messages by token count.
+3. Summarize older messages.
+4. Store important facts separately.
+5. Retrieve only relevant past messages.
+6. Start a new conversation when the topic changes.
+7. Use a hybrid strategy.
+
+---
+
+## 10. Strategy 1: Keep Only Recent Messages
+
+```python
+MAX_MESSAGES = 10
+
+recent_messages = [
+    messages[0],
+    *messages[1:][-MAX_MESSAGES:]
+]
+
+response = model.invoke(recent_messages)
+```
+
+Here:
+
+- `messages[0]` preserves the system message.
+- The latest 10 conversation messages are retained.
+- Older conversation messages are excluded.
+
+### Advantages
+
+- Simple
+- Fast
+- Predictable
+- Uses fewer tokens
+
+### Disadvantages
+
+- Important older details may be lost
+- The chatbot may forget earlier requirements
+
+---
+
+## 11. Strategy 2: Trim Messages by Tokens
+
+LangChain provides message-trimming utilities:
+
+```python
+from langchain_core.messages import trim_messages
+```
+
+Conceptual example:
+
+```python
+trimmed_messages = trim_messages(
+    messages,
+    max_tokens=4000,
+    strategy="last",
+    token_counter=model,
+    include_system=True,
+    start_on="human"
+)
+
+response = model.invoke(trimmed_messages)
+```
+
+### Main Options
+
+- `max_tokens=4000`: Keeps history within the token budget.
+- `strategy="last"`: Prefers recent messages.
+- `include_system=True`: Preserves the system message.
+- `start_on="human"`: Tries to start with a valid human turn.
+- `token_counter=model`: Uses a compatible token counter.
+
+Exact arguments can differ depending on the installed LangChain version and model integration.
+
+Token trimming is safer than fixed-message slicing because one message containing code may be much larger than ten short messages.
+
+---
+
+## 12. Strategy 3: Summarize Older Messages
+
+Instead of deleting all older messages, convert them into a short summary.
+
+```python
+SystemMessage(
+    content=(
+        "Conversation summary: The user's name is Nitin. "
+        "He is building a LangChain chatbot with a local Ollama model. "
+        "He prefers simple explanations and complete Python examples."
+    )
+)
+```
+
+The next request can include:
+
+1. Original system instructions
+2. Summary of older messages
+3. Recent messages
+4. Current user question
+
+### Advantages
+
+- Reduces token usage
+- Preserves important older context
+- Suitable for long conversations
+
+### Disadvantages
+
+- The summary may omit important details
+- An incorrect summary can affect later responses
+- Summarization requires an additional model call
+
+A structured summary is safer than an uncontrolled paragraph. Useful fields include:
+
+- User facts
+- Current objective
+- Technical environment
+- Decisions made
+- Unresolved issues
+- Constraints
+- Next action
+
+---
+
+## 13. Strategy 4: Store Important Facts Separately
+
+Chat history and long-term memory are not the same.
+
+```python
+user_profile = {
+    "name": "Nitin",
+    "preferred_language": "English",
+    "model": "qwen3:latest",
+    "platform": "Ollama",
+    "goal": "Learn LangChain"
+}
+```
+
+Only necessary facts can then be added to the prompt.
+
+### Advantages
+
+- Important facts survive trimming
+- Uses fewer tokens than full history
+- Facts can be updated independently
+- Structured information is easier to validate
+
+For real applications, define policies for user consent, retention, access control, encryption, deletion, and personally identifiable information.
+
+---
+
+## 14. Strategy 5: Retrieve Relevant Past Messages
+
+For long-running chats, old messages can be stored in a database and only relevant messages retrieved for the current question. This is similar to Retrieval-Augmented Generation, or RAG.
+
+Possible storage options include:
+
+- PostgreSQL
+- SQLite
+- Redis
+- MongoDB
+- Elasticsearch
+- Chroma
+- FAISS
+- Qdrant
+- Pinecone
+
+For semantic retrieval, old messages are converted into embeddings and searched by meaning.
+
+### Advantages
+
+- Suitable for very long-running applications
+- Reduces irrelevant context
+- Can retrieve information from much older conversations
+
+### Disadvantages
+
+- Retrieval may return the wrong messages
+- Important context may be missed
+- Requires storage and possibly embeddings
+- More complex than trimming or summarization
+
+---
+
+## 15. Strategy 6: Start a New Conversation
+
+Start a new chat when:
+
+- The topic changes completely
+- A task is complete
+- Old instructions affect new answers
+- History becomes too large
+- The user requests a reset
+
+```python
+if user_input.lower() == "/reset":
+    messages = [
+        SystemMessage(content="You are a helpful AI assistant.")
+    ]
+    print("Conversation history cleared.")
+    continue
+```
+
+---
+
+## 16. Recommended Hybrid Strategy
+
+For a practical chatbot, combine multiple methods:
+
+```text
+System instructions
+        +
+Important user or session facts
+        +
+Summary of older conversation
+        +
+Recent conversation turns
+        +
+Current user message
+```
+
+For a model with a 32,000-token context window, an example budget could be:
+
+- System instructions: 1,000 tokens
+- User or session facts: 1,000 tokens
+- Older-conversation summary: 2,000 tokens
+- Recent chat history: 15,000 tokens
+- Retrieved documents or tool results: 5,000 tokens
+- Reserved output space: 8,000 tokens
+
+These are example planning values. The actual budget depends on the selected model and application.
+
+---
+
+## 17. Chatbot With Limited History
+
+```python
+from langchain_ollama import ChatOllama
+from langchain_core.messages import SystemMessage, HumanMessage
+
+model = ChatOllama(
+    model="qwen3:latest",
+    temperature=0.3
+)
+
+system_message = SystemMessage(
+    content=(
+        "You are a helpful AI assistant. "
+        "Explain technical concepts in simple language."
+    )
+)
+
+messages = [system_message]
+MAX_CONVERSATION_MESSAGES = 10
+
+while True:
+    user_input = input("You: ").strip()
+
+    if user_input.lower() in ["exit", "quit"]:
+        print("Chat ended.")
+        break
+
+    if user_input.lower() == "/reset":
+        messages = [system_message]
+        print("Chat history cleared.")
+        continue
+
+    if not user_input:
+        print("Please enter a message.")
+        continue
+
+    messages.append(HumanMessage(content=user_input))
+
+    recent_conversation = messages[1:][-MAX_CONVERSATION_MESSAGES:]
+    model_messages = [system_message, *recent_conversation]
+
+    response = model.invoke(model_messages)
+    messages.append(response)
+
+    print("AI:", response.content)
+```
+
+This version limits history by message count. It is simple for learning, but token-based trimming is more reliable for production.
+
+---
+
+## 18. Common Mistakes
+
+### Mistake 1: Sending the Entire History Forever
+
+```python
+response = model.invoke(messages)
+```
+
+This works for short conversations, but the list keeps growing and may eventually reach the context limit.
+
+### Mistake 2: Not Saving the AI Response
+
+Correct:
+
+```python
+messages.append(response)
+```
+
+Without this line, later requests do not include what the AI previously said.
+
+### Mistake 3: Saving Only Plain Strings
+
+Structured messages clearly identify the participants:
+
+```python
+HumanMessage(content="Hello")
+AIMessage(content="Hi! How can I help?")
+```
+
+### Mistake 4: Mixing System Instructions With User Input
+
+Prefer permanent rules in a `SystemMessage` and the current request in a `HumanMessage`.
+
+### Mistake 5: Treating AI Messages as Verified Facts
+
+An `AIMessage` may contain an incorrect answer. Its presence in history does not make it true. Validate critical information and use trusted sources.
+
+### Mistake 6: Using High Temperature for Factual Tasks
+
+For factual or technical chatbots, a lower temperature such as `0.1` to `0.4` is often a reasonable starting point. Temperature affects variability, but it does not eliminate hallucination.
+
+---
+
+## 19. Chat History vs Memory
+
+| Concept | Meaning |
+|---|---|
+| Chat history | Previous human and AI messages |
+| Short-term memory | Recent information needed in the current conversation |
+| Long-term memory | Important information stored across sessions |
+| Summary memory | Compressed representation of older messages |
+| Retrieval memory | Relevant old information retrieved for a request |
+| Model memory | The model’s learned parameters, not the live conversation |
+
+A message list provides short-term conversational context. It should not automatically be treated as permanent memory.
+
+---
+
+## 20. Simple Architecture
+
+```text
+User
+  |
+  v
+Chat Application
+  |
+  +--> Add HumanMessage
+  |
+  +--> Load user/session information
+  |
+  +--> Load summary of older messages
+  |
+  +--> Select or trim recent messages
+  |
+  v
+LangChain Chat Model
+  |
+  v
+AIMessage
+  |
+  +--> Display response
+  |
+  +--> Save response in chat history
+  |
+  +--> Update summary when required
+```
+
+---
+
+## 21. Final Comparison
+
+| Feature | Without Chat History | With Chat History |
+|---|---|---|
+| Remembers previous conversation | No | Yes, when history is resent |
+| Token usage | Low | Increases with history |
+| Follow-up questions | Limited | Supported |
+| Implementation | Simple | More complex |
+| Context-limit risk | Low | Higher |
+| Suitable for long conversations | No | Yes, with memory management |
+| Requires trimming or summarization | Usually no | Usually yes for long chats |
+| Risk from irrelevant old context | Low | Higher |
+
+---
+
+## 22. Recommended Production Approach
+
+1. Keep the system message separate.
+2. Use a unique session ID for every conversation.
+3. Store conversation history in a database.
+4. Preserve a limited number of recent messages.
+5. Trim based on tokens, not only message count.
+6. Summarize older conversations.
+7. Store important facts separately.
+8. Retrieve only relevant old messages.
+9. Reserve enough context space for output.
+10. Validate important facts instead of trusting old AI responses.
+
+---
+
+## 23. Key Takeaways
+
+- AI models do not automatically remember previous API requests.
+- A chatbot creates memory by storing and resending messages.
+- `SystemMessage` defines the chatbot’s behavior and rules.
+- `HumanMessage` represents user input.
+- `AIMessage` represents the model’s previous response.
+- Sending the entire history forever is not scalable.
+- Large or irrelevant history can reduce answer quality and increase hallucination risk.
+- LangChain provides message objects and history-management utilities.
+- The developer must decide how to trim, summarize, store, and retrieve history.
+- A hybrid approach combining summaries, recent messages, and relevant facts is usually best.
