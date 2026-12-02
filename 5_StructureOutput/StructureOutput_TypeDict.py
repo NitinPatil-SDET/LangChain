@@ -20,3 +20,5 @@ result = structured_model.invoke(
 print(type(result))
 print(result['summary'])
 print(result['sentiment'])
+
+
