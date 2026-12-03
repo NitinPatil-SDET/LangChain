@@ -103,3 +103,9 @@ print(result)
 print(f"Name : {result.name}")
 print(f"Age  : {result.age}")
 print(f"City : {result.city}")
+
+#Output
+# name='Samantha Perera' age=28 city='Kandy'
+# Name : Samantha Perera
+# Age  : 28
+# City : Kandy
