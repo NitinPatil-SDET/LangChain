@@ -110,7 +110,7 @@ Semantic chunking example ke liye:
 pip install -U langchain-experimental langchain-openai python-dotenv
 ```
 
-> **Important:** CampusX repository ke examples older imports use karte hain, jaise `from langchain.text_splitter import ...`. Current LangChain setup mein preferred import `from langchain_text_splitters import ...` hai.
+> **Important:** Older LangChain examples may use imports such as `from langchain.text_splitter import ...`. The scripts in this folder already use the current `from langchain_text_splitters import ...` import style.
 
 ---
 
@@ -143,6 +143,10 @@ Working logic:
 4. Last fallback individual characters hota hai.
 
 Is approach ka aim natural text units ko maximum possible extent tak intact rakhna hai.
+
+![Recursive splitting tries paragraph, line, sentence, word, and character boundaries in order.](./2_RecursiveTextSplit.png)
+
+In the diagram, a piece that is too large at one level is split using the next separator. Pieces that fit can then be combined up to the chunk-size limit. The final empty-string separator is the fallback that allows splitting down to individual characters. The sample image uses a 50-character limit; the script in this folder uses a 100-character limit.
 
 ## Basic example
 
@@ -657,6 +661,38 @@ Grounded Answer
 - Semantic splitting topic changes detect kar sakti hai, but embeddings ke karan cost aur latency badh sakte hain.
 - Production RAG quality ke liye real queries ke against retrieval evaluation zaroori hai.
 - Current package imports use karein: `langchain_text_splitters`.
+
+---
+
+# 18. Examples in this folder
+
+The scripts demonstrate the following settings and behaviors:
+
+| Script | Splitter and input | Settings / what it demonstrates |
+|---|---|---|
+| [`1_LengthBase_Splitter.py`](./1_LengthBase_Splitter.py) | `CharacterTextSplitter` over pages loaded from `9_Loaders\Book\dl-curriculum.pdf` | `chunk_size=100`, `chunk_overlap=50`, `separator=""`, and `length_function=len`. This is character-oriented splitting. The script prints page and chunk counts, then displays only the first three chunks. Run it from the repository root because its PDF path is relative to the current working directory. |
+| [`2_RecursiveCharacterTextSplitter.py`](./2_RecursiveCharacterTextSplitter.py) | `RecursiveCharacterTextSplitter` over an inline space-exploration passage | Uses `chunk_size=100`, no overlap, and separators `["\n\n", "\n", ". ", " ", ""]`. It prints every resulting chunk. |
+| [`3_PythonCode_Splitter.py`](./3_PythonCode_Splitter.py) | Language-aware recursive splitting of inline Python code | Uses `RecursiveCharacterTextSplitter.from_language(Language.PYTHON, ...)` with a 200-character target and no overlap. Language-specific separators favor code structure, but do not guarantee that every chunk is a complete, executable unit. |
+| [`4_MarkDownFile_Splitter.py`](./4_MarkDownFile_Splitter.py) | Language-aware recursive splitting of inline Markdown | Uses `Language.MARKDOWN`, a 200-character target, and no overlap. It prints the chunk count and first chunk. For section-title metadata, use `MarkdownHeaderTextSplitter` instead. |
+| [`5_SemanticMeaningBased_Spiltter.py`](./5_SemanticMeaningBased_Spiltter.py) | `SemanticChunker` over a sample covering several topics | Uses Ollama's `nomic-embed-text` embeddings and a 75th-percentile breakpoint threshold. The threshold is based on embedding-distance breakpoints, not a 75-character chunk size; the number and size of chunks can vary with the text and embeddings. |
+
+The recursive example's separator list follows the diagram's hierarchy: paragraph breaks, line breaks, sentence-like breaks, spaces, then individual characters. A `chunk_size` is measured in characters in these scripts because their length function is `len` or the splitter's default character-based measurement; it is not a token count.
+
+## Running these examples
+
+Install the required packages in the project virtual environment if they are missing:
+
+```powershell
+python -m pip install langchain-text-splitters langchain-community pypdf langchain-experimental langchain-ollama
+```
+
+The semantic example additionally needs Ollama running and the embedding model available locally:
+
+```powershell
+ollama pull nomic-embed-text
+```
+
+Unlike the OpenAI-based semantic example earlier in these notes, the script in this folder uses local Ollama embeddings and does not require an OpenAI API key.
 
 ---
 
