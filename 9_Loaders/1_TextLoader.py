@@ -16,7 +16,7 @@ prompt = PromptTemplate(
 
 parser = StrOutputParser()
 
-path = r"C:\Nitin\LangChain\9_Loaders\cricket.txt"
+path = r"C:\Nitin\LangChain\9_Loaders\Book\cricket.txt"
 loader = TextLoader(path, encoding="utf8")
 
 docs = loader.load()

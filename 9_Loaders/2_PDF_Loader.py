@@ -8,7 +8,7 @@ model = ChatOllama(
     temperature=0.3
 )
 
-path =r"C:\Nitin\LangChain\9_Loaders\dl-curriculum.pdf"
+path =r"C:\Nitin\LangChain\9_Loaders\Book\dl-curriculum.pdf"
 loader = PyPDFLoader(path)
 doc = loader.load()
 print('=============================================================================')
