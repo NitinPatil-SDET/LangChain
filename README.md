@@ -2,7 +2,7 @@
 
 A collection of small Python examples for learning LangChain model calls, prompts, output parsing, runnables, document loading, and text splitting. Most model examples use local Ollama models; a few use Google's Gemini API.
 
-This is a learning repository, not a packaged application. Each numbered folder introduces an idea through standalone scripts. The scripts do not all share one configuration, and some need corrections before they can run; see [known issues](#known-limitations) and the [review report](docs/repository-review-report.md).
+This is a learning repository, not a packaged application. Each numbered folder introduces an idea through standalone scripts. The scripts do not all share one configuration, and some need corrections before they can run; see [known limitations](#known-limitations).
 
 ## What is implemented
 
@@ -45,7 +45,6 @@ These are examples, not evidence that the repository includes a production chatb
 9_Loaders/         Text, PDF, directory, web, and CSV loaders; sample inputs
 10_TextSplitter/   Length, recursive, code, Markdown, and semantic splitting
 notes/             Beginner-friendly topic guides and exercises
-docs/              Review report and shareable profile copy
 requirements.txt   Python dependencies used by examples
 .env.example       Environment variable name used by Gemini examples
 ```
@@ -298,3 +297,7 @@ Questions and suggestions: open an issue in this repository. No email address or
 ## License
 
 No license file is currently present. Please contact the repository owner before reusing or redistributing the code.
+
+## Connect
+
+[Connect with me on LinkedIn](https://www.linkedin.com/in/nitinpatilsdet/)
