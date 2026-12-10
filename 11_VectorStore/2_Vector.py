@@ -13,6 +13,48 @@ This program demonstrates how to:
 8. Validate the document before and after the update.
 """
 
+"""
+Component and Function Definitions
+----------------------------------
+
+Document:
+    Stores text in the `page_content` attribute and related information
+    in the `metadata` dictionary.
+
+OllamaEmbeddings:
+    Converts text into numerical vectors using a locally installed
+    Ollama embedding model.
+
+ChatOllama:
+    Connects LangChain to a locally installed Ollama chat model for
+    generating responses.
+
+Chroma:
+    Stores documents, metadata, and embeddings for semantic similarity
+    searches.
+
+add_documents():
+    Generates embeddings and adds documents to the vector store.
+
+get():
+    Retrieves stored document IDs, content, metadata, or embeddings
+    directly from the Chroma vector store.
+
+get_by_ids():
+    Retrieves specific documents using their unique document IDs.
+
+similarity_search_with_score():
+    Retrieves semantically similar documents along with their
+    distance scores.
+
+update_documents():
+    Updates the content, metadata, and embedding of an existing document
+    while retaining the same document ID.
+
+k=2:
+    Returns the two documents that are most similar to the search query.
+"""
+
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_ollama import ChatOllama, OllamaEmbeddings
