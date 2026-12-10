@@ -69,7 +69,7 @@
       "version": 445,
       "versionNonce": 1600639325,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796808612416,
       "link": null,
       "locked": false,
@@ -149,7 +149,7 @@
       "version": 162,
       "versionNonce": 698973117,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796808178408,
       "link": null,
       "locked": false,
@@ -188,7 +188,7 @@
       "version": 298,
       "versionNonce": 411016637,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796808612416,
       "link": null,
       "locked": false,
@@ -283,7 +283,7 @@
       "version": 415,
       "versionNonce": 649286685,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796808555380,
       "link": null,
       "locked": false,
@@ -322,7 +322,7 @@
       "version": 511,
       "versionNonce": 1489815677,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796808555380,
       "link": null,
       "locked": false,
@@ -404,7 +404,7 @@
       "version": 223,
       "versionNonce": 168775987,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -476,7 +476,7 @@
       "version": 146,
       "versionNonce": 1346166899,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -548,7 +548,7 @@
       "version": 133,
       "versionNonce": 1631559603,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -620,7 +620,7 @@
       "version": 133,
       "versionNonce": 227249907,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -692,7 +692,7 @@
       "version": 133,
       "versionNonce": 412397107,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -729,7 +729,7 @@
       "version": 155,
       "versionNonce": 1759932371,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -845,10 +845,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        62.976308526617686,
-        -20.43967952684841
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "ZyArP6JZrggHcqGv-VTvD",
@@ -873,7 +870,7 @@
       "version": 158,
       "versionNonce": 2026831219,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -1001,10 +998,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        69.60533773504233,
-        -138.65828587197052
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "aA9mDK1B-KRo_5_vfE5R3",
@@ -1029,7 +1023,7 @@
       "version": 159,
       "versionNonce": 1133827859,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -1161,10 +1155,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        -56.34717816646287,
-        -109.93220603889483
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "jpYA7YQXQbTkLr3xohsVf",
@@ -1189,7 +1180,7 @@
       "version": 272,
       "versionNonce": 397311155,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -1769,10 +1760,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        -3.3145398921449214,
-        -7.181469382403861
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "ohmxcp6VoqGl_gbxCxTfj",
@@ -1797,7 +1785,7 @@
       "version": 132,
       "versionNonce": 818048595,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1796819039620,
       "link": null,
       "locked": false,
@@ -1817,16 +1805,13 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        0.0001,
-        0.0001
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "7SRld48iiyZmWZXJP9EEP",
       "type": "rectangle",
-      "x": -458.5640124097395,
-      "y": 387.7391481677291,
+      "x": -270.8172707255255,
+      "y": 388.4294146836311,
       "width": 578.9396007773942,
       "height": 430,
       "angle": 0,
@@ -1844,8 +1829,8 @@
         "type": 3
       },
       "seed": 1060574045,
-      "version": 131,
-      "versionNonce": 2075154867,
+      "version": 178,
+      "versionNonce": 1939765146,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1857,15 +1842,15 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796819092947,
+      "updated": 1796882264214,
       "link": null,
       "locked": false
     },
     {
       "id": "hMn7WxnxO4roc2576_8XR",
       "type": "text",
-      "x": -453.5640124097395,
-      "y": 392.7391481677291,
+      "x": -265.8172707255255,
+      "y": 393.4294146836311,
       "width": 562.9117431640625,
       "height": 420,
       "angle": 0,
@@ -1881,11 +1866,11 @@
       "index": "aZ",
       "roundness": null,
       "seed": 546623389,
-      "version": 111,
-      "versionNonce": 1232482963,
+      "version": 158,
+      "versionNonce": 316699738,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1796819095530,
+      "boundElements": [],
+      "updated": 1796882264214,
       "link": null,
       "locked": false,
       "text": "What a Vector Store Is\nA vector store is a simple component\nthat:\n\n- Stores embeddings\n- Performs similarity search (usually ANN)\n- Often runs in-memory or as local files\n- Has limited or optional persistence\n- Offers minimal metadata filtering\n- Is ideal for prototypes or datasets\nunder ~1M vectors\n- Examples: FAISS, Annoy, Chroma",
@@ -1901,10 +1886,10 @@
     {
       "id": "L9v506OQKkhN4qAvkUOMh",
       "type": "arrow",
-      "x": 83.20944483376022,
-      "y": 353.4497026382367,
-      "width": 69.8375087467322,
-      "height": 30.84238890916174,
+      "x": 141.04739140685604,
+      "y": 353.4497026382368,
+      "width": 42.51793786463911,
+      "height": 31.33987629655354,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1920,11 +1905,11 @@
         "type": 2
       },
       "seed": 1518197683,
-      "version": 104,
-      "versionNonce": 1948803549,
+      "version": 151,
+      "versionNonce": 440719642,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1796819029757,
+      "boundElements": [],
+      "updated": 1796882264214,
       "link": null,
       "locked": false,
       "points": [
@@ -1933,8 +1918,8 @@
           0
         ],
         [
-          -69.8375087467322,
-          30.84238890916174
+          -42.51793786463911,
+          31.33987629655354
         ]
       ],
       "lastCommittedPoint": null,
@@ -1955,8 +1940,8 @@
     {
       "id": "y3nkd_7X32DTNdIQKsx6w",
       "type": "rectangle",
-      "x": 263.4533450555937,
-      "y": 398.23513215434554,
+      "x": 455.3414962536442,
+      "y": 407.2083440856373,
       "width": 876.1433107224746,
       "height": 421.3585412281375,
       "angle": 0,
@@ -1974,8 +1959,8 @@
         "type": 3
       },
       "seed": 1860961011,
-      "version": 410,
-      "versionNonce": 205708723,
+      "version": 453,
+      "versionNonce": 889384218,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1987,15 +1972,15 @@
           "type": "arrow"
         }
       ],
-      "updated": 1796819375468,
+      "updated": 1796882260868,
       "link": null,
       "locked": false
     },
     {
       "id": "6BVnjndwl1cGYd5qmVQBh",
       "type": "text",
-      "x": 268.4533450555937,
-      "y": 403.23513215434554,
+      "x": 460.3414962536442,
+      "y": 412.2083440856373,
       "width": 837.759765625,
       "height": 385,
       "angle": 0,
@@ -2011,11 +1996,11 @@
       "index": "ac",
       "roundness": null,
       "seed": 1166121149,
-      "version": 238,
-      "versionNonce": 76121373,
+      "version": 281,
+      "versionNonce": 1796880858,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1796819354927,
+      "boundElements": [],
+      "updated": 1796882260868,
       "link": null,
       "locked": false,
       "text": "What a Vector Database Is\nA vector database is a full database system that:\n\n- Stores and indexes embeddings at scale\n- Provides ACID persistence, replication, sharding\n- Supports metadata filtering, hybrid search, and complex\nqueries\n- Handles multi-user access, security, and monitoring\n- Scales to tens of millions to billions of vectors\n- Examples: Pinecone, Weaviate, Milvus, Qdrant, PostgreSQL +\npgvector",
@@ -2031,10 +2016,10 @@
     {
       "id": "BZF1PoUpv2hEoEXGWRysX",
       "type": "arrow",
-      "x": 596.0121134663083,
-      "y": 351.2791840662032,
-      "width": 62.9762579507526,
-      "height": 43.64145877186246,
+      "x": 623.1823415822884,
+      "y": 346.5766303876069,
+      "width": 129.68250190242895,
+      "height": 59.18575352302099,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -2050,11 +2035,11 @@
         "type": 2
       },
       "seed": 1774529139,
-      "version": 63,
-      "versionNonce": 56711187,
+      "version": 106,
+      "versionNonce": 573173402,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1796819375468,
+      "boundElements": [],
+      "updated": 1796882260868,
       "link": null,
       "locked": false,
       "points": [
@@ -2063,8 +2048,8 @@
           0
         ],
         [
-          62.9762579507526,
-          43.64145877186246
+          129.68250190242895,
+          59.18575352302099
         ]
       ],
       "lastCommittedPoint": null,
@@ -2081,6 +2066,78 @@
       "startArrowhead": null,
       "endArrowhead": "arrow",
       "elbowed": false
+    },
+    {
+      "id": "48IBdFvSLZLjs5XXU25Nw",
+      "type": "rectangle",
+      "x": 485.0281163367973,
+      "y": 1829.2559871231042,
+      "width": 261.949565292613,
+      "height": 76.55313240772193,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "ag",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1830798298,
+      "version": 35,
+      "versionNonce": 332642630,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "-1oCZbjJlhN55baaMiyDG"
+        }
+      ],
+      "updated": 1796885038617,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "-1oCZbjJlhN55baaMiyDG",
+      "type": "text",
+      "x": 597.602912716014,
+      "y": 1855.0325533269652,
+      "width": 36.79997253417969,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "ah",
+      "roundness": null,
+      "seed": 403513690,
+      "version": 5,
+      "versionNonce": 2032863514,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796885040363,
+      "link": null,
+      "locked": false,
+      "text": "Ten",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "48IBdFvSLZLjs5XXU25Nw",
+      "originalText": "Ten",
+      "autoResize": true,
+      "lineHeight": 1.25
     }
   ],
   "appState": {
